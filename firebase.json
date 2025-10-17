@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "residential-complex-parking",
+  "private_key_id": "781ee29b886845accd4004051bc38ba90ee0066f",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCJqkUUX3ThGEmQ\nk2FU9GTRz+Rwz+ZD6eYLbWZN6qsqqp5JqaACdEH2grUaokXXzNHxkANFjMKK0lfA\nPqQtCrvgfjaMAQxmUbkLBab6ZZZijr7ecmTF6T6rgouYXPFrHnp12zMBf9QajuKj\nScaSuirO4iMROdO12CZtKE0lonbvIuzU/dga924TQ7p3iidO6iJY0UYMHw+7o1om\nHjWr+E4aqOStamr12fcTmf9TtfNYxKI5ZyAjFIW2LNZQpkRZ+x1Xr5QigFwPyAjS\nujMY+zbP6bT8xVf4yPmBmqKaz00xNjsoONiHxGNJxgghXlhJ6+Ha8b2g2s0pIORq\nCjS2/HcZAgMBAAECggEAAXnmrzr9zxsaUNdPvCA5w4kx5ybHjpNfwOAdsHizeKvn\nMh2ERnp2KZ1JsV0rmA6NcsRrUI/bly79u2VAj+4VSSk5TwOE3UUDkbNwEK/NrsVe\nlRaPb5Lade7ardnTSeWEBScCU0IKZXWCRyN3omOmKV1B6IGg/Epy0QlVWHG3SkWm\n00msoP5cmxXo/CV5h00M5rhfWg2MwqQ3wxg0LovtIOvkO0q+knKUyyrgSd3qnIoj\nqiEUTtK/TOZJpBqCPpARLPCQlFC/wQb0B+0sTpxqUt5ulnIFRSq3+FyqTjigeXeb\nFpEr3Qsv8AKqulrdTwiK+R1gTmERPUOP6GlVh2PSYQKBgQC8uvgL37X+TedyUhtf\n5DPbTmW1P8QbZLtU6bnZIOv4RpSWm4kbbPujaL7/Z3JHCh1akAs547iH1PV3lR3q\nWh5iCtN4XQ6SPzzeiMB+hJ8PtbTmx5bleKPfMN/VsH0I5kEnFKAGSqoABLguBZj9\nOMT8YRIZ4Zx/6vEFHLJ/Az3QkQKBgQC6u8O18vLlug/ZBO9l9jQnnSBn70VwTuZq\nkzHmD1WsrKNpmPJj9KP0InXtWNZOEKJJqIqkQbUDkFA3s+tPUXBz5fQNm51LfWlb\nVDEsapGLRI1XllCFMV9t45PaKXVB+1UL/9TFaRJhYFZZPD/gnS6LQjFzNFC+9fL5\ncvUxYr8CCQKBgHfIhwQqQX0c/seNGzi6QrtvP5hQ12u3fDpBeaY4gev7B/Wq09Nn\nUTL+mTLK+jniTo0bHTTptkXnwL/cEbea6Ou7CUq8bTIfFsf6rYnfLIExB5btmHUe\nI4vVnksnD8SlNzbRnVtA6jLGzArRnK8i58ty5KUuj0CU4dIny5ZXfVUxAoGBAKXL\nSH0n9Fnb1W5OX3AcJTp22+rsGq8YnqRJhKhLPTpPHdgIIE53S4rbffD6S2yMgEr+\nBfrJDDrZyx9p86c9G6cLqKDcZdA8zWp1WiOhixAoEYaOw3c+2wfqY7/zx1SKHnzE\n7NlJ7TPgIUqhn+WCKW0jnFw5OugR32VzmBf9ILJhAoGAbzz0qaRl35ZVQjYJPU9/\n4f2QT7pYAmrPN9KwgmuK0tUltUSb74KntMqArBlcmIKQJ/7UfJmqQONtIcp63N6I\nhffFiAU9olwx1FGb7WOVpWjY8RW696WpAVn7V/fdEGmu5bYBOt0nbR0oQn0o3bvF\ncaSfvhjOqqVfFo3RvnbUdZE=\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@residential-complex-parking.iam.gserviceaccount.com",
+  "client_id": "110634019308005140130",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40residential-complex-parking.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
