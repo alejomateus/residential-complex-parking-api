@@ -70,8 +70,9 @@ export class ParkingSpotsService {
   async findByUserId(id?: string): Promise<any> {
     try {
       let query = this.parkingSpotsCollection;
-
-      const snapshot = await query.where('userId', 'in', id).limit(1).get();
+      console.log(id);
+      
+      const snapshot = await query.where('userId', '==', id).limit(1).get();
       const parkingSpots = snapshot.docs.map(
         (
           doc: FirebaseFirestore.QueryDocumentSnapshot<
@@ -92,6 +93,8 @@ export class ParkingSpotsService {
 
       return parkingSpots;
     } catch (error) {
+      console.log(error);
+      
       throw ErrorManager.createSignatureError(error.message);
     }
   }
