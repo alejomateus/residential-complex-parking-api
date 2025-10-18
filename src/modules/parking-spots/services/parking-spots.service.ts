@@ -66,6 +66,35 @@ export class ParkingSpotsService {
       throw ErrorManager.createSignatureError(error.message);
     }
   }
+
+  async findByUserId(id?: string): Promise<any> {
+    try {
+      let query = this.parkingSpotsCollection;
+
+      const snapshot = await query.where('userId', 'in', id).limit(1).get();
+      const parkingSpots = snapshot.docs.map(
+        (
+          doc: FirebaseFirestore.QueryDocumentSnapshot<
+            FirebaseFirestore.DocumentData,
+            FirebaseFirestore.DocumentData
+          >,
+        ) => {
+          const parkingSpot = doc.data();
+          parkingSpot.createdAt = parkingSpot.createdAt
+            ?.toDate()
+            .toLocaleString();
+          parkingSpot.updatedAt = parkingSpot.updatedAt
+            ?.toDate()
+            .toLocaleString();
+          return { id: doc.id, ...parkingSpot };
+        },
+      );
+
+      return parkingSpots;
+    } catch (error) {
+      throw ErrorManager.createSignatureError(error.message);
+    }
+  }
   async findOne(id: string): Promise<IParkingSpot> {
     try {
       const doc = await this.parkingSpotsCollection.doc(id).get();
@@ -95,6 +124,8 @@ export class ParkingSpotsService {
     id: string,
     data: Partial<ParkingSpotDTO>,
   ): Promise<IParkingSpot> {
+    console.log(id, data);
+
     try {
       const doc = await this.parkingSpotsCollection.doc(id).get();
       if (!doc.exists) {
@@ -110,6 +141,8 @@ export class ParkingSpotsService {
       await this.parkingSpotsCollection.doc(id).update(updatedData);
       return await this.findOne(id);
     } catch (error) {
+      console.log(error);
+
       throw ErrorManager.createSignatureError(error.message);
     }
   }
@@ -120,6 +153,14 @@ export class ParkingSpotsService {
       return true;
     } catch (error) {
       throw ErrorManager.createSignatureError(error.message);
+    }
+  }
+
+  async updateComunalParkingSpots() {
+    const parkingSpots: any[] = await this.find(['comunal']);
+    for (let index = 0; index < parkingSpots.length; index++) {
+      const element = parkingSpots[index];
+      await this.update(element.id, { available: true, userId: '' });
     }
   }
 }

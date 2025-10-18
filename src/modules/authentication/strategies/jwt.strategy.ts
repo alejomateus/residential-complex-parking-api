@@ -1,12 +1,16 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
+import { UsersService } from '../../users/services/users.service';
 import { IAuthTokenDecoded } from '../models/authentication.interface';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(configService: ConfigService) {
+  constructor(
+    configService: ConfigService,
+    @Inject(UsersService) private readonly userService: UsersService,
+  ) {
     super({
       secretOrKey: configService.get('JWT_SECRET'),
       ignoreExpiration: false,
@@ -17,8 +21,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   async validate(payload: IAuthTokenDecoded): Promise<any> {
     const { id } = payload;
     let user: any;
-
-    try {
+    try {  
+    user = await this.userService.findOne(id);
       user = {
         isActive: true,
       };

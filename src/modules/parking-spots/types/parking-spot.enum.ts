@@ -4,4 +4,5 @@ export enum ParkigSpotEnum {
   Mixed = 'mixed',
   CarVisitor = 'carvisitor',
   MotorcycleVisitor = 'motorcyclevisitor',
+  Comunal = 'comunal'
 }

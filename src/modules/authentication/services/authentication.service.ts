@@ -5,7 +5,10 @@ import { IUser } from '@users/models/user.interface';
 import { UsersService } from '@users/services/users.service';
 import { ErrorManager } from '@utils/error.manager';
 import { AuthenticationDTO } from '../dto/authentication.dto';
-import { IAuthResponse } from '../models/authentication.interface';
+import {
+  IAuthResponse,
+  IAuthTokenDecoded,
+} from '../models/authentication.interface';
 
 @Injectable()
 export class AuthenticationService {
@@ -65,6 +68,23 @@ export class AuthenticationService {
       return { ...token, refreshToken: newRefreshToken };
     } catch (error) {
       throw new Error('Invalid refresh token');
+    }
+  }
+  public getDataFromToken(token: string): IAuthTokenDecoded {
+    try {
+      const secret = this.configService.get('JWT_SECRET');
+      const payload = this.jwtService.verify(token, {
+        secret,
+      }) as IAuthTokenDecoded;
+
+      return {
+        id: payload.id,
+        role: payload.role,
+        iat: payload.iat,
+        exp: payload.exp,
+      };
+    } catch (error) {
+      throw ErrorManager.createSignatureError(error.message);
     }
   }
 }

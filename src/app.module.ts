@@ -20,7 +20,7 @@ import { ParkingSpotsModule } from './modules/parking-spots/parking-spots.module
     }),
     FirebaseModule.forRoot({
       googleApplicationCredential: './firebase.json',
-      storageBucket: 'gs://kot-academy.appspot.com',
+      storageBucket: 'gs://residential-complex-parking.appspot.com',
     }),
     CoreModule,
     AuthenticationModule,

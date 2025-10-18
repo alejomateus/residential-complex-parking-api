@@ -99,10 +99,29 @@ export class UsersService {
     }
   }
   async userExist(data: UserDTO): Promise<boolean> {
-    const snapshot = await this.userCollection
+    let snapshot = await this.userCollection
       .where('email', '==', data.email)
-      .where('phone', '==', data.phone)
+      .limit(1)
       .get();
+
+    if (!snapshot.empty) {
+      return true;
+    }
+
+    snapshot = await this.userCollection
+      .where('phone', '==', data.phone)
+      .limit(1)
+      .get();
+
+    if (!snapshot.empty) {
+      return true;
+    }
+
+    snapshot = await this.userCollection
+      .where('username', '==', data.identificationNumber)
+      .limit(1)
+      .get();
+
     return !snapshot.empty;
   }
 
